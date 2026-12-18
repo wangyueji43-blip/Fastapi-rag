@@ -1,6 +1,6 @@
+from pathlib import Path
 #使用本地模型sencetence transformer生成embedding
 import numpy as np
-from sentence_transformers import SentenceTransformer
 
 
 MODEL_NAME = (
@@ -12,10 +12,13 @@ MODEL_NAME = (
 class EmbeddingService:
 
     def __init__(self):
+        from sentence_transformers import SentenceTransformer
+
         print("正在加载 Embedding 模型...")
 
+        local = Path(__file__).resolve().parents[1] / "data/models" / MODEL_NAME
         self.model = SentenceTransformer(
-            MODEL_NAME,
+            str(local) if (local / "model.safetensors").is_file() else MODEL_NAME,
             device="cpu"
         )
 
@@ -50,7 +53,7 @@ class EmbeddingService:
         )
 
         return vector
-"""
+r"""
 这里有三个重要知识点
 ① 为什么把模型加载放进 __init__()？
 self.model = SentenceTransformer(...)

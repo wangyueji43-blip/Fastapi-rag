@@ -1,0 +1,226 @@
+[
+  {
+    "query_id": "q001",
+    "question": "What are the four main modules of DCMAGRN?",
+    "scope": "body",
+    "relevant_chunk_ids": [
+      "docling_0028"
+    ],
+    "annotation_status": "partial"
+  },
+  {
+    "query_id": "q002",
+    "question": "Which datasets were used to benchmark DCMAGRN?",
+    "scope": "body",
+    "relevant_chunk_ids": [
+      "docling_0018"
+    ],
+    "annotation_status": "partial"
+  },
+  {
+    "query_id": "q003",
+    "question": "How does DCMAGRN extract global and local gene expression features?",
+    "scope": "body",
+    "relevant_chunk_ids": [
+      "docling_0041"
+    ],
+    "annotation_status": "partial"
+  },
+  {
+    "query_id": "q004",
+    "question": "What changes were made to the feature updating module in ablation variant v1?",
+    "scope": "body",
+    "relevant_chunk_ids": [
+      "docling_0052"
+    ],
+    "annotation_status": "partial"
+  },
+  {
+    "query_id": "q005",
+    "question": "Which keywords appear below Supplementary information?",
+    "scope": "body",
+    "relevant_chunk_ids": [
+      "docling_0007"
+    ],
+    "annotation_status": "partial"
+  },
+  {
+    "query_id": "q006",
+    "question": "Which prior graph models are discussed in connection with BEELINE?",
+    "scope": "body",
+    "relevant_chunk_ids": [
+      "docling_0014"
+    ],
+    "annotation_status": "partial"
+  },
+  {
+    "query_id": "q007",
+    "question": "What replaces the learned embedding features in variant v2?",
+    "scope": "body",
+    "relevant_chunk_ids": [
+      "docling_0053"
+    ],
+    "annotation_status": "partial"
+  },
+  {
+    "query_id": "q008",
+    "question": "What two design choices are supported by the ablation results?",
+    "scope": "body",
+    "relevant_chunk_ids": [
+      "docling_0059"
+    ],
+    "annotation_status": "partial"
+  },
+  {
+    "query_id": "q009",
+    "question": "图 4 的消融实验比较了哪些版本？",
+    "scope": "body",
+    "relevant_chunk_ids": [
+      "docling_0064"
+    ],
+    "annotation_status": "partial"
+  },
+  {
+    "query_id": "q010",
+    "question": "What conclusion do the authors draw about resilience to data noise?",
+    "scope": "body",
+    "relevant_chunk_ids": [
+      "docling_0068"
+    ],
+    "annotation_status": "partial"
+  },
+  {
+    "query_id": "q011",
+    "question": "How does the attention visualization distinguish the global and local channels?",
+    "scope": "body",
+    "relevant_chunk_ids": [
+      "docling_0075"
+    ],
+    "annotation_status": "partial"
+  },
+  {
+    "query_id": "q012",
+    "question": "How do the authors describe their model in the conclusion?",
+    "scope": "body",
+    "relevant_chunk_ids": [
+      "docling_0099"
+    ],
+    "annotation_status": "partial"
+  },
+  {
+    "query_id": "q013",
+    "question": "Which reference by Ma, Fang and Jiao discusses differential equations?",
+    "scope": "reference",
+    "relevant_chunk_ids": [
+      "docling_0105"
+    ],
+    "annotation_status": "partial"
+  },
+  {
+    "query_id": "q014",
+    "question": "Where was the PMF-GRN matrix factorization paper published?",
+    "scope": "reference",
+    "relevant_chunk_ids": [
+      "docling_0120"
+    ],
+    "annotation_status": "partial"
+  },
+  {
+    "query_id": "q015",
+    "question": "Which review describes CTCF as an architectural protein?",
+    "scope": "reference",
+    "relevant_chunk_ids": [
+      "docling_0130"
+    ],
+    "annotation_status": "partial"
+  },
+  {
+    "query_id": "q016",
+    "question": "Which article by Schotte and Nagasawa appeared in J Exp Med?",
+    "scope": "reference",
+    "relevant_chunk_ids": [
+      "docling_0145"
+    ],
+    "annotation_status": "partial"
+  },
+  {
+    "query_id": "q017",
+    "scope": "body",
+    "question": "这篇文章列出的关键词是什么？",
+    "relevant_chunk_ids": [
+      "docling_0007"
+    ],
+    "annotation_status": "partial",
+    "group": "transfer"
+  },
+  {
+    "query_id": "q018",
+    "scope": "body",
+    "question": "去掉两个编码器之后，作者给模型输入了什么？",
+    "relevant_chunk_ids": [
+      "docling_0053"
+    ],
+    "annotation_status": "partial",
+    "group": "transfer"
+  },
+  {
+    "query_id": "q019",
+    "scope": "body",
+    "question": "面对噪声时模型的表现总体如何？",
+    "relevant_chunk_ids": [
+      "docling_0068"
+    ],
+    "annotation_status": "partial",
+    "group": "transfer"
+  },
+  {
+    "query_id": "q020",
+    "scope": "body",
+    "question": "论文最后如何概括所提出的方法？",
+    "relevant_chunk_ids": [
+      "docling_0099"
+    ],
+    "annotation_status": "partial",
+    "group": "transfer"
+  },
+  {
+    "query_id": "q021",
+    "scope": "body",
+    "question": "What do the authors say about stability under corrupted inputs?",
+    "relevant_chunk_ids": [
+      "docling_0068"
+    ],
+    "annotation_status": "partial",
+    "group": "transfer"
+  },
+  {
+    "query_id": "q022",
+    "scope": "body",
+    "question": "Where does the article summarize the contribution of both design choices?",
+    "relevant_chunk_ids": [
+      "docling_0059"
+    ],
+    "annotation_status": "partial",
+    "group": "transfer"
+  },
+  {
+    "query_id": "q023",
+    "scope": "body",
+    "question": "Which figure contrasts the complete network with two reduced versions?",
+    "relevant_chunk_ids": [
+      "docling_0064"
+    ],
+    "annotation_status": "partial",
+    "group": "transfer"
+  },
+  {
+    "query_id": "q024",
+    "scope": "body",
+    "question": "Which earlier approaches were tested using a common benchmark collection?",
+    "relevant_chunk_ids": [
+      "docling_0014"
+    ],
+    "annotation_status": "partial",
+    "group": "transfer"
+  }
+]

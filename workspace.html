@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文献检索与问答 · Paper Desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f1;color:#202b3e;font:15px/1.75 "Microsoft YaHei",sans-serif}
+header{background:#192f4c;color:white}nav,main{max-width:1160px;margin:auto;padding:0 28px}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{height:68px}nav b{font:600 23px Georgia}
+main{padding-top:28px;padding-bottom:48px}h1{font-size:25px;margin:0 0 16px}h2{font-size:17px;margin:0 0 12px}form,article,aside{background:#fff;border:1px solid #d9dee4;padding:22px;border-radius:12px}
+input[type=text],select,button{font:inherit;color:inherit;border:1px solid #cfd6df;border-radius:7px;background:#fff;padding:8px 12px;max-width:100%}
+input[type=text]{width:100%;font-size:17px;padding:13px;margin:0 0 14px}button,select{cursor:pointer}button:hover{background:#eef3fc}button.primary{background:#254e8c;color:white}button:disabled{opacity:.5}
+.controls,.options{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.options{margin-top:14px;border-top:1px solid #edf0f3;padding-top:14px}label,small,.meta{font-size:13px;color:#58677b}nav small{color:#dae4f1}.controls button:first-of-type{margin-left:auto}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:18px;align-items:start}
+#status{font-size:14px;color:#405677;min-height:25px}article{margin-bottom:12px}article:target{border-color:#254e8c;box-shadow:0 0 0 2px #bfd3f0}article p,#answer{white-space:pre-wrap;overflow-wrap:anywhere}
+a{color:#234e90;font-weight:bold}article strong{color:#224c88}.tag{font-size:12px;background:#edf3ff;padding:2px 8px;border-radius:5px}aside{position:sticky;top:16px}summary{cursor:pointer}#status,#translation{overflow-wrap:anywhere}
+@media(max-width:780px){main,nav{padding:14px}.grid{display:flex;flex-direction:column-reverse;align-items:stretch}aside{position:static}.controls button:first-of-type{margin-left:0}article,aside,form{padding:14px}}
+</style>
+<header><nav><b>Paper Desk</b><small id="library">正在读取索引</small></nav></header>
+<main>
+<h1>文献检索与问答</h1>
+<form id="search">
+<input type="text" id="query" aria-label="研究问题" required maxlength="3000" value="Which datasets were used to benchmark DCMAGRN?">
+<div class="controls">
+<select id="documentId" aria-label="选择文献"><option value="">全部文献</option></select>
+<select id="scope" aria-label="检索范围"><option value="body">正文</option><option value="reference">参考文献</option><option value="all">全文</option></select>
+<select id="method" aria-label="检索方式"><option value="hybrid">混合检索</option><option value="dense">语义检索</option><option value="bm25">BM25</option></select>
+<select id="top" aria-label="返回片段数"><option>3</option><option>5</option><option>10</option></select>
+<button value="search">查找证据</button><button class="primary" value="ask">生成回答</button>
+</div>
+<div class="options"><label><input id="rerank" type="checkbox" checked> Cross-Encoder 重排</label>
+<label><input id="translate" type="checkbox"> 生成回答时将中文问题译成英文检索</label></div>
+</form>
+<p id="status" role="status"></p>
+<div class="grid"><div id="results"></div><aside><h2>基于文献的回答</h2><div id="answer"></div><p class="meta" id="translation"></p><small id="citation"></small></aside></div>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+function add(parent,tag,value){
+ const node=document.createElement(tag);
+ node.textContent=value;parent.append(node);return node;
+}
+async function request(path,options){
+ const res=await fetch('/rag/'+path,options);
+ if(!res.ok) throw Error(({502:'模型接口调用失败，请检查模型配置。',503:'缺少模型配置，可先查找证据。',504:'模型超时，请稍后重试。'})[res.status]||'请求失败，请检查服务与索引。');
+ return res.json();
+}
+async function run(action){
+ const body={query:el('query').value.trim(),method:el('method').value,top_k:Number(el('top').value),
+ scope:el('scope').value,rerank:el('rerank').checked};
+ if(!body.query)return;
+ if(el('documentId').value)body.document_id=el('documentId').value;
+ if(action==='ask')body.translate=el('translate').checked;
+ const start=performance.now();
+ for(const c of el('search').elements)c.disabled=true;
+ for(const id of ['results','answer','translation','citation'])el(id).replaceChildren();
+ el('status').textContent='正在检索文献，首次加载模型需要一些时间…';
+ try{
+  const data=await request(action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const rows=data.results||data.sources;
+  el('status').textContent='返回 '+rows.length+' 条证据 · '+((performance.now()-start)/1000).toFixed(2)+' 秒';
+  if(!rows.length)el('status').textContent+=' · 可调整关键词或扩大检索范围';
+  for(const row of rows){
+   const card=add(el('results'),'article','');card.id='ref-'+row.rank;
+   const head=add(card,'div','');head.className='row';
+   add(head,'strong','['+row.rank+'] '+row.document_id+' · '+(row.pages.length?'第 '+row.pages.join('、')+' 页':'页码未知'));
+   add(head,'span',row.score_type+' '+row.score.toFixed(3)).className='tag';
+   add(card,'small',row.chunk_id+' · '+row.headings.join(' / '));
+   add(card,'p',row.content);
+  }
+  const answer=data.answer?.replaceAll('**','');
+  for(const token of (answer||'查看原文片段，或点击“生成回答”进行文献问答。').split(/(\[\d+\])/g)){
+   const rank=Number(token.slice(1,-1));
+   if(/^\[\d+\]$/.test(token)&&rows[rank-1])add(el('answer'),'a',token).href='#ref-'+rank;
+   else el('answer').append(token);
+  }
+  if(data.retrieval_query&&data.retrieval_query!==body.query)el('translation').textContent='检索问题 · '+data.retrieval_query;
+  el('citation').textContent=({valid:'引用编号均可定位，点击编号核对原文。',missing:'未提供引用，请核对原文。',invalid:'有引用超出证据范围，请核对原文。',no_evidence:'无证据，已跳过答案生成。'})[data.citation_status]||'';
+ }catch(error){el('status').textContent=error.message}
+ finally{for(const c of el('search').elements)c.disabled=false}
+}
+el('search').onsubmit=event=>{event.preventDefault();run(event.submitter?.value||'search')};
+request('documents').then(docs=>{
+ for(const doc of docs)add(el('documentId'),'option',doc.document_id).value=doc.document_id;
+ el('library').textContent=docs.length+' 篇文献 · '+docs.reduce((n,x)=>n+x.chunks,0)+' 个片段';
+ run('search');
+}).catch(e=>el('status').textContent=e.message);
+</script></html>

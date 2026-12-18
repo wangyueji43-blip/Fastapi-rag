@@ -1,7 +1,7 @@
+from pathlib import Path
 
 from functools import lru_cache
 
-from sentence_transformers import CrossEncoder
 
 
 MODEL_NAME = "cross-encoder/ms-marco-MiniLM-L6-v2"
@@ -9,10 +9,13 @@ MODEL_NAME = "cross-encoder/ms-marco-MiniLM-L6-v2"
 
 class Reranker:
     def __init__(self):
+        from sentence_transformers import CrossEncoder
+
         print("正在加载 Cross-Encoder...")
 
+        local = Path(__file__).resolve().parents[1] / "data/models" / MODEL_NAME
         self.model = CrossEncoder(
-            MODEL_NAME,
+            str(local) if (local / "model.safetensors").is_file() else MODEL_NAME,
             device="cpu",
         )
 

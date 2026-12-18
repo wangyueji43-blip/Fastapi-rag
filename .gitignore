@@ -50,3 +50,7 @@ data/papers/
 # ==========================
 .DS_Store
 Thumbs.db
+
+data/models/
+data/evaluation/
+data/collections/

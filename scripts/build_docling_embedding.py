@@ -1,4 +1,6 @@
 
+import argparse
+import tempfile
 import hashlib
 import json
 from pathlib import Path
@@ -37,9 +39,9 @@ def file_sha256(path):
     return digest.hexdigest()
 
 
-def main():
+def build(input_path, output_dir):
     # 1. 加载经过分类的Chunk
-    with INPUT_PATH.open(encoding="utf-8") as f:
+    with input_path.open(encoding="utf-8") as f:
         chunks = json.load(f)
 
     if not chunks:
@@ -122,20 +124,20 @@ def main():
         "embedding_dim": int(embeddings.shape[1]),
         "normalized": True,
         "text_field": "embed_text",
-        "source_file": str(INPUT_PATH),
-        "source_sha256": file_sha256(INPUT_PATH),
+        "source_file": str(input_path),
+        "source_sha256": file_sha256(input_path),
         "row_to_chunk_id": ids,
     }
 
     # 8. 保存
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    output_dir.mkdir(parents=True, exist_ok=True)
 
     np.save(
-        OUTPUT_DIR / "embeddings.npy",
+        output_dir / "embeddings.npy",
         embeddings,
     )
 
-    (OUTPUT_DIR / "chunks.json").write_text(
+    (output_dir / "chunks.json").write_text(
         json.dumps(
             chunks,
             ensure_ascii=False,
@@ -144,7 +146,7 @@ def main():
         encoding="utf-8",
     )
 
-    (OUTPUT_DIR / "manifest.json").write_text(
+    (output_dir / "manifest.json").write_text(
         json.dumps(
             manifest,
             ensure_ascii=False,
@@ -159,8 +161,34 @@ def main():
     print("数据类型:", embeddings.dtype)
     print("向量范数最小值:", round(float(norms.min()), 5))
     print("向量范数最大值:", round(float(norms.max()), 5))
-    print("输出目录:", OUTPUT_DIR)
+    print("输出目录:", output_dir)
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--input", type=Path, default=INPUT_PATH)
+    parser.add_argument("--document-id")
+    args = parser.parse_args()
+    if args.document_id is None:
+        if args.input != INPUT_PATH:
+            parser.error("Provide --document-id for an additional document")
+        build(INPUT_PATH, OUTPUT_DIR)
+    else:
+        import re
+        if not re.fullmatch(r"[a-zA-Z0-9_-]{1,80}", args.document_id):
+            parser.error("Choose an alphanumeric document ID")
+        from rag.index_store import load_index
+        base_rows, _, _ = load_index()
+        if args.document_id in {Path(row["source"]).stem for row in base_rows}:
+            parser.error("Document ID already exists in the base index")
+        target = Path("data/collections") / args.document_id
+        if target.exists():
+            parser.error("Document ID already exists")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=target.parent) as folder:
+            staging = Path(folder) / "index"
+            build(args.input.resolve(), staging)
+            rows, _, _ = load_index(staging)
+            if len({row["source"] for row in rows}) != 1:
+                parser.error("Each additional index must contain exactly one source")
+            staging.rename(target)

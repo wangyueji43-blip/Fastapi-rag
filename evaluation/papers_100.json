@@ -1,0 +1,1388 @@
+[
+  {
+    "id": "r001",
+    "group": "keyword",
+    "question": "Which keywords accompany the DCMAGRN paper?",
+    "evidence": [
+      {
+        "document": "sample",
+        "chunk_id": "docling_0007",
+        "pages": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r002",
+    "group": "keyword",
+    "question": "What modules make up DCMAGRN in Figure 2?",
+    "evidence": [
+      {
+        "document": "sample",
+        "chunk_id": "docling_0028",
+        "pages": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r003",
+    "group": "keyword",
+    "question": "Which datasets were used to benchmark DCMAGRN?",
+    "evidence": [
+      {
+        "document": "sample",
+        "chunk_id": "docling_0018",
+        "pages": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r004",
+    "group": "keyword",
+    "question": "Which earlier graph models use BEELINE according to the DCMAGRN introduction?",
+    "evidence": [
+      {
+        "document": "sample",
+        "chunk_id": "docling_0014",
+        "pages": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r005",
+    "group": "paraphrase",
+    "question": "What replaces encoded inputs in the second reduced architecture?",
+    "evidence": [
+      {
+        "document": "sample",
+        "chunk_id": "docling_0053",
+        "pages": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r006",
+    "group": "paraphrase",
+    "question": "Which two design decisions are supported by the component removal study?",
+    "evidence": [
+      {
+        "document": "sample",
+        "chunk_id": "docling_0059",
+        "pages": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r007",
+    "group": "paraphrase",
+    "question": "How stable is the proposed predictor when inputs are perturbed?",
+    "evidence": [
+      {
+        "document": "sample",
+        "chunk_id": "docling_0068",
+        "pages": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r008",
+    "group": "paraphrase",
+    "question": "How do the authors summarize the model in their closing section?",
+    "evidence": [
+      {
+        "document": "sample",
+        "chunk_id": "docling_0099",
+        "pages": [
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r009",
+    "group": "chinese",
+    "question": "图二中模型如何获取全局和局部特征？",
+    "evidence": [
+      {
+        "document": "sample",
+        "chunk_id": "docling_0041",
+        "pages": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r010",
+    "group": "chinese",
+    "question": "消融图比较了哪几个版本？",
+    "evidence": [
+      {
+        "document": "sample",
+        "chunk_id": "docling_0064",
+        "pages": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r011",
+    "group": "chinese",
+    "question": "注意力可视化对两条通道的侧重点作了什么解释？",
+    "evidence": [
+      {
+        "document": "sample",
+        "chunk_id": "docling_0075",
+        "pages": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r012",
+    "group": "chinese",
+    "question": "在哪类细胞上有对照模型略优于作者方法？",
+    "evidence": [
+      {
+        "document": "sample",
+        "chunk_id": "docling_0051",
+        "pages": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r013",
+    "group": "numeric",
+    "question": "Which four models were retained for the robustness comparison?",
+    "evidence": [
+      {
+        "document": "sample",
+        "chunk_id": "docling_0060",
+        "pages": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r014",
+    "group": "numeric",
+    "question": "How many groups of ablation experiments were compared with v0?",
+    "evidence": [
+      {
+        "document": "sample",
+        "chunk_id": "docling_0052",
+        "pages": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r015",
+    "group": "keyword",
+    "question": "Which hardware and NSML platform were used in BioBERT pretraining?",
+    "evidence": [
+      {
+        "document": "biobert",
+        "chunk_id": "biobert:p04_03",
+        "pages": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r016",
+    "group": "keyword",
+    "question": "Why were some BioASQ factoid questions excluded from extractive QA?",
+    "evidence": [
+      {
+        "document": "biobert",
+        "chunk_id": "biobert:p03_11",
+        "pages": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r017",
+    "group": "keyword",
+    "question": "How does BioBERT learn WordPiece embeddings?",
+    "evidence": [
+      {
+        "document": "biobert",
+        "chunk_id": "biobert:p03_07",
+        "pages": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r018",
+    "group": "keyword",
+    "question": "Which relation extraction table discusses CHEMPROT in BioBERT?",
+    "evidence": [
+      {
+        "document": "biobert",
+        "chunk_id": "biobert:p04_09",
+        "pages": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r019",
+    "group": "paraphrase",
+    "question": "What change in language statistics motivates adapting a general encoder for medical writing?",
+    "evidence": [
+      {
+        "document": "biobert",
+        "chunk_id": "biobert:p01_03",
+        "pages": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r020",
+    "group": "paraphrase",
+    "question": "Did the biomedical adaptation require a different network architecture from its parent model?",
+    "evidence": [
+      {
+        "document": "biobert",
+        "chunk_id": "biobert:p02_09",
+        "pages": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r021",
+    "group": "paraphrase",
+    "question": "What examples illustrate the mismatch between everyday and specialized terminology?",
+    "evidence": [
+      {
+        "document": "biobert",
+        "chunk_id": "biobert:p03_00",
+        "pages": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r022",
+    "group": "paraphrase",
+    "question": "How did the evaluation measure answering questions differently from tagging entities?",
+    "evidence": [
+      {
+        "document": "biobert",
+        "chunk_id": "biobert:p04_15",
+        "pages": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r023",
+    "group": "chinese",
+    "question": "BioBERT 在哪三类下游任务上取得改进？",
+    "evidence": [
+      {
+        "document": "biobert",
+        "chunk_id": "biobert:p01_05",
+        "pages": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r024",
+    "group": "chinese",
+    "question": "作者为什么在训练中采用基础规模模型？两个版本分别耗时多久？",
+    "evidence": [
+      {
+        "document": "biobert",
+        "chunk_id": "biobert:p04_04",
+        "pages": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r025",
+    "group": "chinese",
+    "question": "图二展示了语料规模和训练检查点对什么指标的影响？",
+    "evidence": [
+      {
+        "document": "biobert",
+        "chunk_id": "biobert:p06_00",
+        "pages": [
+          6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r026",
+    "group": "chinese",
+    "question": "问答结果表中 S、L 和 M 分别是什么指标？",
+    "evidence": [
+      {
+        "document": "biobert",
+        "chunk_id": "biobert:p06_03",
+        "pages": [
+          6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r027",
+    "group": "numeric",
+    "question": "In BioBERT Table 4 how many GAD relations are listed?",
+    "evidence": [
+      {
+        "document": "biobert",
+        "chunk_id": "biobert:p04_18",
+        "pages": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r028",
+    "group": "numeric",
+    "question": "What MRR improvement was reported for BioBERT question answering?",
+    "evidence": [
+      {
+        "document": "biobert",
+        "chunk_id": "biobert:p01_05",
+        "pages": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r029",
+    "group": "keyword",
+    "question": "Which vocabularies appear in Table 1 of PubMedBERT?",
+    "evidence": [
+      {
+        "document": "pubmedbert",
+        "chunk_id": "pubmedbert:p05_04",
+        "pages": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r030",
+    "group": "keyword",
+    "question": "What is annotated in EBM PICO abstracts?",
+    "evidence": [
+      {
+        "document": "pubmedbert",
+        "chunk_id": "pubmedbert:p08_04",
+        "pages": [
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r031",
+    "group": "keyword",
+    "question": "What metric does BLURB report for BIOSSES?",
+    "evidence": [
+      {
+        "document": "pubmedbert",
+        "chunk_id": "pubmedbert:p07_02",
+        "pages": [
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r032",
+    "group": "keyword",
+    "question": "What does Table 6 compare in the BLURB study?",
+    "evidence": [
+      {
+        "document": "pubmedbert",
+        "chunk_id": "pubmedbert:p14_06",
+        "pages": [
+          14
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r033",
+    "group": "paraphrase",
+    "question": "How does training a specialist encoder from scratch compare with continuing a generic one?",
+    "evidence": [
+      {
+        "document": "pubmedbert",
+        "chunk_id": "pubmedbert:p01_02",
+        "pages": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r034",
+    "group": "paraphrase",
+    "question": "Why might hospital documentation be an imperfect match for published research?",
+    "evidence": [
+      {
+        "document": "pubmedbert",
+        "chunk_id": "pubmedbert:p06_06",
+        "pages": [
+          6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r035",
+    "group": "paraphrase",
+    "question": "How is agreement measured when scoring degrees of sentence equivalence?",
+    "evidence": [
+      {
+        "document": "pubmedbert",
+        "chunk_id": "pubmedbert:p09_03",
+        "pages": [
+          9
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r036",
+    "group": "paraphrase",
+    "question": "How is the task of assigning abstracts to cancer hallmarks formulated?",
+    "evidence": [
+      {
+        "document": "pubmedbert",
+        "chunk_id": "pubmedbert:p12_04",
+        "pages": [
+          12
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r037",
+    "group": "chinese",
+    "question": "BLURB 的数据集统计表怎样区分训练、开发和测试实例？",
+    "evidence": [
+      {
+        "document": "pubmedbert",
+        "chunk_id": "pubmedbert:p07_03",
+        "pages": [
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r038",
+    "group": "chinese",
+    "question": "BLURB 包括哪些任务类型？",
+    "evidence": [
+      {
+        "document": "pubmedbert",
+        "chunk_id": "pubmedbert:p07_04",
+        "pages": [
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r039",
+    "group": "chinese",
+    "question": "PubMedBERT 的图三想用注意力示例说明什么？",
+    "evidence": [
+      {
+        "document": "pubmedbert",
+        "chunk_id": "pubmedbert:p16_00",
+        "pages": [
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r040",
+    "group": "chinese",
+    "question": "作者为了比较领域内训练和混合领域训练构建了什么基准？",
+    "evidence": [
+      {
+        "document": "pubmedbert",
+        "chunk_id": "pubmedbert:p03_01",
+        "pages": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r041",
+    "group": "numeric",
+    "question": "How many PubMedQA training and test examples appear in Table 3?",
+    "evidence": [
+      {
+        "document": "pubmedbert",
+        "chunk_id": "pubmedbert:p07_02",
+        "pages": [
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r042",
+    "group": "numeric",
+    "question": "What is the final BLURB score listed in the Table 6 row?",
+    "evidence": [
+      {
+        "document": "pubmedbert",
+        "chunk_id": "pubmedbert:p14_06",
+        "pages": [
+          14
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r043",
+    "group": "keyword",
+    "question": "What library was used to construct SCIVOCAB?",
+    "evidence": [
+      {
+        "document": "scibert",
+        "chunk_id": "scibert:p02_00",
+        "pages": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r044",
+    "group": "keyword",
+    "question": "Where did the SciBERT Semantic Scholar sample come from?",
+    "evidence": [
+      {
+        "document": "scibert",
+        "chunk_id": "scibert:p02_01",
+        "pages": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r045",
+    "group": "keyword",
+    "question": "How did SciBERT use ScispaCy?",
+    "evidence": [
+      {
+        "document": "scibert",
+        "chunk_id": "scibert:p02_02",
+        "pages": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r046",
+    "group": "keyword",
+    "question": "Which model is compared against SciBERT in Table 2?",
+    "evidence": [
+      {
+        "document": "scibert",
+        "chunk_id": "scibert:p04_06",
+        "pages": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r047",
+    "group": "paraphrase",
+    "question": "What criterion determines which subword units belong in the original vocabulary?",
+    "evidence": [
+      {
+        "document": "scibert",
+        "chunk_id": "scibert:p01_09",
+        "pages": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r048",
+    "group": "paraphrase",
+    "question": "What did the authors observe when ignoring capitalization for some prediction tasks?",
+    "evidence": [
+      {
+        "document": "scibert",
+        "chunk_id": "scibert:p03_00",
+        "pages": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r049",
+    "group": "paraphrase",
+    "question": "What training schedule worked well across most settings for the scientific encoder?",
+    "evidence": [
+      {
+        "document": "scibert",
+        "chunk_id": "scibert:p03_04",
+        "pages": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r050",
+    "group": "paraphrase",
+    "question": "Which fields gained most from updating all model weights rather than keeping representations frozen?",
+    "evidence": [
+      {
+        "document": "scibert",
+        "chunk_id": "scibert:p04_10",
+        "pages": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r051",
+    "group": "chinese",
+    "question": "SciBERT 摘要提到哪些标注和分类任务？",
+    "evidence": [
+      {
+        "document": "scibert",
+        "chunk_id": "scibert:p01_02",
+        "pages": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r052",
+    "group": "chinese",
+    "question": "训练语料使用全文还是摘要？涉及哪些学科？",
+    "evidence": [
+      {
+        "document": "scibert",
+        "chunk_id": "scibert:p02_01",
+        "pages": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r053",
+    "group": "chinese",
+    "question": "SciBERT 命名实体识别使用保留大小写的模型吗？",
+    "evidence": [
+      {
+        "document": "scibert",
+        "chunk_id": "scibert:p02_11",
+        "pages": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r054",
+    "group": "chinese",
+    "question": "科学词表在生物医学和计算机领域的增益分别是多少？",
+    "evidence": [
+      {
+        "document": "scibert",
+        "chunk_id": "scibert:p05_00",
+        "pages": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r055",
+    "group": "numeric",
+    "question": "What fraction of tokens overlap between SCIVOCAB and BASEVOCAB?",
+    "evidence": [
+      {
+        "document": "scibert",
+        "chunk_id": "scibert:p02_00",
+        "pages": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r056",
+    "group": "numeric",
+    "question": "What is the last reported SciCite score in SciBERT Table 1?",
+    "evidence": [
+      {
+        "document": "scibert",
+        "chunk_id": "scibert:p04_03",
+        "pages": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r057",
+    "group": "keyword",
+    "question": "What tasks does SCIDOCS include?",
+    "evidence": [
+      {
+        "document": "specter",
+        "chunk_id": "specter:p01_03",
+        "pages": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r058",
+    "group": "keyword",
+    "question": "What distance and margin does SPECTER use for triplet loss?",
+    "evidence": [
+      {
+        "document": "specter",
+        "chunk_id": "specter:p03_04",
+        "pages": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r059",
+    "group": "keyword",
+    "question": "How are MeSH classes used in the document classification benchmark?",
+    "evidence": [
+      {
+        "document": "specter",
+        "chunk_id": "specter:p04_01",
+        "pages": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r060",
+    "group": "keyword",
+    "question": "Which optimizer and learning rate were chosen for SPECTER?",
+    "evidence": [
+      {
+        "document": "specter",
+        "chunk_id": "specter:p05_10",
+        "pages": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r061",
+    "group": "paraphrase",
+    "question": "Why are nearby words alone insufficient for modeling relationships between papers?",
+    "evidence": [
+      {
+        "document": "specter",
+        "chunk_id": "specter:p03_01",
+        "pages": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r062",
+    "group": "paraphrase",
+    "question": "How does the training objective place papers that cite each other in embedding space?",
+    "evidence": [
+      {
+        "document": "specter",
+        "chunk_id": "specter:p03_02",
+        "pages": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r063",
+    "group": "paraphrase",
+    "question": "What makes a second-hop paper a more challenging distractor?",
+    "evidence": [
+      {
+        "document": "specter",
+        "chunk_id": "specter:p03_08",
+        "pages": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r064",
+    "group": "paraphrase",
+    "question": "Did adding author names as another input field help document embeddings?",
+    "evidence": [
+      {
+        "document": "specter",
+        "chunk_id": "specter:p07_08",
+        "pages": [
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r065",
+    "group": "chinese",
+    "question": "SPECTER 学习的是哪个粒度的向量？",
+    "evidence": [
+      {
+        "document": "specter",
+        "chunk_id": "specter:p01_02",
+        "pages": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r066",
+    "group": "chinese",
+    "question": "MAG 分类集如何划分类别，样本分布是否均衡？",
+    "evidence": [
+      {
+        "document": "specter",
+        "chunk_id": "specter:p04_04",
+        "pages": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r067",
+    "group": "chinese",
+    "question": "文档模型训练三元组的三个角色分别是什么？",
+    "evidence": [
+      {
+        "document": "specter",
+        "chunk_id": "specter:p05_07",
+        "pages": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r068",
+    "group": "chinese",
+    "question": "研究人员如何在显存受限时扩大有效批量？",
+    "evidence": [
+      {
+        "document": "specter",
+        "chunk_id": "specter:p05_11",
+        "pages": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r069",
+    "group": "numeric",
+    "question": "How many hard and easy negatives are sampled per query in SPECTER?",
+    "evidence": [
+      {
+        "document": "specter",
+        "chunk_id": "specter:p05_08",
+        "pages": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r070",
+    "group": "numeric",
+    "question": "How many epochs and what effective batch size were used on Titan V?",
+    "evidence": [
+      {
+        "document": "specter",
+        "chunk_id": "specter:p05_11",
+        "pages": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r071",
+    "group": "cross",
+    "question": "Compare the topics of the DCMAGRN and SciBERT corpora.",
+    "evidence": [
+      {
+        "document": "sample",
+        "chunk_id": "docling_0007",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "document": "scibert",
+        "chunk_id": "scibert:p02_01",
+        "pages": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r072",
+    "group": "cross",
+    "question": "Contrast the architectural components of DCMAGRN with SPECTER's representation target.",
+    "evidence": [
+      {
+        "document": "sample",
+        "chunk_id": "docling_0028",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "document": "specter",
+        "chunk_id": "specter:p01_02",
+        "pages": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r073",
+    "group": "cross",
+    "question": "What designs are justified by DCMAGRN ablations and by the PubMedBERT pretraining comparison?",
+    "evidence": [
+      {
+        "document": "sample",
+        "chunk_id": "docling_0059",
+        "pages": [
+          4
+        ]
+      },
+      {
+        "document": "pubmedbert",
+        "chunk_id": "pubmedbert:p01_02",
+        "pages": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r074",
+    "group": "cross",
+    "question": "Compare Figure 2 of DCMAGRN with the focus of Figure 3 in PubMedBERT.",
+    "evidence": [
+      {
+        "document": "sample",
+        "chunk_id": "docling_0041",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "document": "pubmedbert",
+        "chunk_id": "pubmedbert:p16_00",
+        "pages": [
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r075",
+    "group": "cross",
+    "question": "Compare the hardware used to train BioBERT and SPECTER.",
+    "evidence": [
+      {
+        "document": "biobert",
+        "chunk_id": "biobert:p04_03",
+        "pages": [
+          4
+        ]
+      },
+      {
+        "document": "specter",
+        "chunk_id": "specter:p05_11",
+        "pages": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r076",
+    "group": "cross",
+    "question": "How do the BioBERT and BLURB evaluations differ in their use of BioASQ questions?",
+    "evidence": [
+      {
+        "document": "biobert",
+        "chunk_id": "biobert:p03_11",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "document": "pubmedbert",
+        "chunk_id": "pubmedbert:p07_02",
+        "pages": [
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r077",
+    "group": "cross",
+    "question": "Compare vocabulary construction in BioBERT and SciBERT.",
+    "evidence": [
+      {
+        "document": "biobert",
+        "chunk_id": "biobert:p03_07",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "document": "scibert",
+        "chunk_id": "scibert:p02_00",
+        "pages": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r078",
+    "group": "cross",
+    "question": "Compare the BioBERT QA metric with the correlation metric reported for BIOSSES in BLURB.",
+    "evidence": [
+      {
+        "document": "biobert",
+        "chunk_id": "biobert:p04_15",
+        "pages": [
+          4
+        ]
+      },
+      {
+        "document": "pubmedbert",
+        "chunk_id": "pubmedbert:p07_02",
+        "pages": [
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r079",
+    "group": "cross",
+    "question": "Which downstream tasks are mentioned by both BioBERT and SciBERT?",
+    "evidence": [
+      {
+        "document": "biobert",
+        "chunk_id": "biobert:p01_05",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "document": "scibert",
+        "chunk_id": "scibert:p01_02",
+        "pages": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r080",
+    "group": "cross",
+    "question": "Compare the GAD statistics in BioBERT and BLURB. Are they counting the same thing?",
+    "evidence": [
+      {
+        "document": "biobert",
+        "chunk_id": "biobert:p04_18",
+        "pages": [
+          4
+        ]
+      },
+      {
+        "document": "pubmedbert",
+        "chunk_id": "pubmedbert:p07_02",
+        "pages": [
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r081",
+    "group": "cross",
+    "question": "Which vocabulary comparison appears in PubMedBERT and how much overlap did SciBERT report?",
+    "evidence": [
+      {
+        "document": "pubmedbert",
+        "chunk_id": "pubmedbert:p05_04",
+        "pages": [
+          5
+        ]
+      },
+      {
+        "document": "scibert",
+        "chunk_id": "scibert:p02_00",
+        "pages": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r082",
+    "group": "cross",
+    "question": "Compare the annotation unit of EBM PICO with the MeSH classification setup in SPECTER.",
+    "evidence": [
+      {
+        "document": "pubmedbert",
+        "chunk_id": "pubmedbert:p08_04",
+        "pages": [
+          8
+        ]
+      },
+      {
+        "document": "specter",
+        "chunk_id": "specter:p04_01",
+        "pages": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r083",
+    "group": "cross",
+    "question": "Which prediction tasks are covered in BLURB versus SCIDOCS?",
+    "evidence": [
+      {
+        "document": "pubmedbert",
+        "chunk_id": "pubmedbert:p07_04",
+        "pages": [
+          7
+        ]
+      },
+      {
+        "document": "specter",
+        "chunk_id": "specter:p01_03",
+        "pages": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r084",
+    "group": "cross",
+    "question": "How do the SciBERT pretraining sample and SPECTER MAG classification dataset differ in size and purpose?",
+    "evidence": [
+      {
+        "document": "scibert",
+        "chunk_id": "scibert:p02_01",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "document": "specter",
+        "chunk_id": "specter:p04_04",
+        "pages": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r085",
+    "group": "cross",
+    "question": "Compare learning rates reported in SciBERT and SPECTER.",
+    "evidence": [
+      {
+        "document": "scibert",
+        "chunk_id": "scibert:p03_04",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "document": "specter",
+        "chunk_id": "specter:p05_10",
+        "pages": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r086",
+    "group": "unanswerable",
+    "question": "BioBERT 在 Apple M4 上的每秒推理吞吐量是多少？",
+    "evidence": []
+  },
+  {
+    "id": "r087",
+    "group": "unanswerable",
+    "question": "SciBERT 在 2026 年的云端托管价格是多少？",
+    "evidence": []
+  },
+  {
+    "id": "r088",
+    "group": "unanswerable",
+    "question": "SPECTER 的 iOS 客户端版本号是多少？",
+    "evidence": []
+  },
+  {
+    "id": "r089",
+    "group": "unanswerable",
+    "question": "PubMedBERT 生产服务上月的 P99 延迟是多少？",
+    "evidence": []
+  },
+  {
+    "id": "r090",
+    "group": "unanswerable",
+    "question": "DCMAGRN 的 Android 应用下载量是多少？",
+    "evidence": []
+  },
+  {
+    "id": "r091",
+    "group": "unanswerable",
+    "question": "What is the exact electricity bill in euros for the BioBERT runs?",
+    "evidence": []
+  },
+  {
+    "id": "r092",
+    "group": "unanswerable",
+    "question": "Which ticket ID tracked the SciBERT team’s most recent production outage?",
+    "evidence": []
+  },
+  {
+    "id": "r093",
+    "group": "unanswerable",
+    "question": "What is the annual enterprise license quote for SPECTER hosting?",
+    "evidence": []
+  },
+  {
+    "id": "r094",
+    "group": "unanswerable",
+    "question": "What is the measured recall of PubMedBERT on the private benchmark XYZ-2048?",
+    "evidence": []
+  },
+  {
+    "id": "r095",
+    "group": "unanswerable",
+    "question": "What is the exact number of users logged into the DCMAGRN web portal today?",
+    "evidence": []
+  },
+  {
+    "id": "r096",
+    "group": "unanswerable",
+    "question": "Which paper reports the five models evaluated together on the same 2026 laptop?",
+    "evidence": []
+  },
+  {
+    "id": "r097",
+    "group": "unanswerable",
+    "question": "Where is the Spotify playlist used during SciBERT training documented?",
+    "evidence": []
+  },
+  {
+    "id": "r098",
+    "group": "unanswerable",
+    "question": "What are the daily impressions of the SPECTER launch video in December 2026?",
+    "evidence": []
+  },
+  {
+    "id": "r099",
+    "group": "unanswerable",
+    "question": "Which mobile carrier sponsored the PubMedBERT authors’ phone plans?",
+    "evidence": []
+  },
+  {
+    "id": "r100",
+    "group": "unanswerable",
+    "question": "What was the combined catering budget of all five research groups?",
+    "evidence": []
+  }
+]

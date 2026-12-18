@@ -3,7 +3,8 @@ import json
 from pathlib import Path
 import numpy as np
 
-INDEX_DIR = Path("data/processed/docling/index")
+ROOT = Path(__file__).resolve().parents[1]
+INDEX_DIR = ROOT / "data/processed/docling/index"
 
 #计算文件 SHA-256 哈希，用来检测文件是否发生变化
 def sha256_file(path):
@@ -18,29 +19,31 @@ def sha256_file(path):
     return digest.hexdigest()
 
 #加载并校验chunk、embedding和manifest
-def load_index():
-    with (INDEX_DIR / "chunks.json").open(
+def load_index(directory=None):
+    if directory is None:
+        directory = INDEX_DIR
+    with (directory / "chunks.json").open(
         encoding="utf-8"
     ) as f:
         chunks = json.load(f)
 
-    with (INDEX_DIR / "manifest.json").open(
+    with (directory / "manifest.json").open(
         encoding="utf-8"
     ) as f:
         manifest = json.load(f)
 
     vectors = np.load(
-        INDEX_DIR / "embeddings.npy",
+        directory / "embeddings.npy",
         allow_pickle=False,
     )
 
     # 校验索引完整性
-    assert vectors.ndim == 2
-    assert len(chunks) == len(vectors)
-    assert len(chunks) == manifest["chunk_count"]
-    assert vectors.shape[1] == manifest["embedding_dim"]
-    assert manifest["normalized"] is True
-    assert manifest["text_field"] == "embed_text"
+    if vectors.ndim != 2 or vectors.shape != (len(chunks), manifest["embedding_dim"]):
+        raise ValueError("Vector shape does not match index")
+    if not chunks or len(chunks) != manifest["chunk_count"]:
+        raise ValueError("Invalid chunk count")
+    if manifest["normalized"] is not True or manifest["text_field"] != "embed_text":
+        raise ValueError("Expected normalized vectors from embed_text")
 
     ids = [c["chunk_id"] for c in chunks]
 
@@ -60,9 +63,45 @@ def load_index():
 
     source = Path(manifest["source_file"])
 
-    if source.exists():
+    if not source.is_absolute():
+        source = ROOT / source
+    if directory == INDEX_DIR and source.is_file():
         if sha256_file(source) != manifest["source_sha256"]:
             raise ValueError("源Chunk文件已发生变化")
 
     return chunks, vectors, manifest
 
+
+
+def load_collection():
+    """Combine prebuilt document indexes without modifying their persisted IDs."""
+    from rag.embedding_service import MODEL_NAME
+
+    directories = sorted((ROOT / "data/collections").glob("*/manifest.json"))
+    chunks, vectors, manifest = load_index()
+    if manifest.get("model_name") != MODEL_NAME:
+        raise ValueError("Index and query embedding models differ")
+    if not directories:
+        return chunks, vectors, manifest
+
+    combined = [dict(row) for row in chunks]
+    matrices = [vectors]
+    documents = {Path(row["source"]).stem for row in chunks}
+    for path in directories:
+        document = path.parent.name
+        rows, matrix, meta = load_index(path.parent)
+        if document in documents or len({row["source"] for row in rows}) != 1:
+            raise ValueError(f"Expected one unique document per index: {document}")
+        if meta["model_name"] != MODEL_NAME or matrix.shape[1] != vectors.shape[1]:
+            raise ValueError(f"Incompatible embedding index: {document}")
+        documents.add(document)
+        matrices.append(matrix)
+        for row in rows:
+            combined.append(dict(row, document_id=document,
+                                 chunk_id=f"{document}:{row['chunk_id']}"))
+    ids = [row["chunk_id"] for row in combined]
+    if len(ids) != len(set(ids)):
+        raise ValueError("Duplicate collection chunk ID")
+    return combined, np.vstack(matrices), dict(
+        manifest, chunk_count=len(ids), row_to_chunk_id=ids
+    )

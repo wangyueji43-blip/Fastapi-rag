@@ -1,0 +1,42 @@
+[
+  {
+    "query_id": "q017",
+    "scope": "body",
+    "question": "What keywords are listed in this article?",
+    "relevant_chunk_ids": [
+      "docling_0007"
+    ],
+    "annotation_status": "partial",
+    "group": "transfer"
+  },
+  {
+    "query_id": "q018",
+    "scope": "body",
+    "question": "What did the authors input to the model after removing two encoders?",
+    "relevant_chunk_ids": [
+      "docling_0053"
+    ],
+    "annotation_status": "partial",
+    "group": "transfer"
+  },
+  {
+    "query_id": "q019",
+    "scope": "body",
+    "question": "overall model performance under noise",
+    "relevant_chunk_ids": [
+      "docling_0068"
+    ],
+    "annotation_status": "partial",
+    "group": "transfer"
+  },
+  {
+    "query_id": "q020",
+    "scope": "body",
+    "question": "How does the paper summarize the proposed method in the conclusion?",
+    "relevant_chunk_ids": [
+      "docling_0099"
+    ],
+    "annotation_status": "partial",
+    "group": "transfer"
+  }
+]

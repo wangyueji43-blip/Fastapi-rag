@@ -1,7 +1,10 @@
 
 import logging
+from pathlib import Path
+from fastapi.responses import FileResponse
 import json
-from fastapi.responses import StreamingResponse
+from fastapi.responses import JSONResponse, StreamingResponse
+from llm_service import ModelUnavailable
 from api.rag_routes import router as rag_router
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
@@ -19,11 +22,22 @@ logger = logging.getLogger(__name__)
 # 创建 FastAPI 应用
 app = FastAPI(
     title="FastAPI RAG Agent",
-    description="基于 FastAPI 的 AI 应用学习项目",
+    description="科研文献证据检索与问答",
     version="0.1.0",
 )
 
 app.include_router(rag_router)
+
+
+@app.get("/", include_in_schema=False)
+def research_workspace():
+    return FileResponse(Path(__file__).with_name("workspace.html"))
+
+
+@app.exception_handler(ModelUnavailable)
+async def model_unavailable(request, exc):
+    return JSONResponse(status_code=503, content={"detail": str(exc)})
+
 
 # 定义用户请求的数据结构
 class ChatRequest(BaseModel):

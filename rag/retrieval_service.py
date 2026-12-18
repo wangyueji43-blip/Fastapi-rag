@@ -1,14 +1,15 @@
 
 from pathlib import Path
+from threading import Lock
 
 from rag.embedding_service import EmbeddingService
 from rag.reranker import get_reranker
-from rag.index_store import load_index
+from rag.index_store import load_collection as load_index
 
 from rag.docling_retrieval import (
     select_candidates,
     dense_search,
-    bm25_search,
+    BM25Index,
 )
 
 from rag.docling_fusion import rrf_fusion
@@ -22,19 +23,27 @@ class RetrievalService:
     """
 
     def __init__(self):
-        print("正在初始化 RetrievalService...")
+        self.chunks, self.vectors, self.manifest = load_index()
+        self.document_ids = [
+            row.get("document_id") or Path(row.get("source") or "sample.pdf").stem
+            for row in self.chunks
+        ]
+        self._indexes = {}
+        self._embedding = None
+        self._lock = Lock()
 
-        self.chunks, self.vectors, self.manifest = (
-            load_index()
-        )
+    @property
+    def embedding_service(self):
+        with self._lock:
+            if self._embedding is None:
+                self._embedding = EmbeddingService()
+            return self._embedding
 
-        self.embedding_service = EmbeddingService()
-
-        print(
-            f"索引加载完成：{len(self.chunks)}个Chunk，"
-            f"向量维度={self.vectors.shape[1]}"
-        )
-
+    def _bm25(self, scope, candidates):
+        with self._lock:
+            if scope not in self._indexes:
+                self._indexes[scope] = BM25Index(self.chunks, candidates)
+            return self._indexes[scope]
 
     @staticmethod
     def _union_candidates(*result_lists):
@@ -59,6 +68,7 @@ class RetrievalService:
         top_k: int = 5,
         scope: str = "body",
         rerank: bool = False,
+        document_id: str | None = None,
     ):
         if not query or not query.strip():
             raise ValueError("query不能为空")
@@ -73,76 +83,25 @@ class RetrievalService:
             raise ValueError("不支持的检索范围")
 
 
-        # 放在 RetrievalService.search() 内，
-        # 原有参数校验之后、原有检索流程之前。
+
+        if document_id is not None and document_id not in self.document_ids:
+            raise ValueError("Unknown document_id")
 
         if rerank:
-            # 每一路最多召回20条。
-            # 如果最终top_k大于20，也应保证候选数不少于top_k。
-            candidate_k = max(20, top_k)
+            methods = ("dense", "bm25") if method == "hybrid" else (method,)
+            pools = [
+                self.search(query, name, max(20, top_k), scope, False, document_id)["results"]
+                for name in methods
+            ]
+            pool = self._union_candidates(*pools)
+            ranked = get_reranker().rerank(query, pool, top_k) if pool else []
+            return {"query": query, "method": method, "scope": scope,
+                    "total": len(ranked), "results": ranked}
 
-            if method == "hybrid":
-                dense_data = self.search(
-                    query=query,
-                    method="dense",
-                    top_k=candidate_k,
-                    scope=scope,
-                    rerank=False,
-                )
-
-                bm25_data = self.search(
-                    query=query,
-                    method="bm25",
-                    top_k=candidate_k,
-                    scope=scope,
-                    rerank=False,
-                )
-
-                candidates = self._union_candidates(
-                    dense_data["results"],
-                    bm25_data["results"],
-                )
-
-            elif method in {"dense", "bm25"}:
-                data = self.search(
-                    query=query,
-                    method=method,
-                    top_k=candidate_k,
-                    scope=scope,
-                    rerank=False,
-                )
-
-                candidates = data["results"]
-
-            else:
-                raise ValueError(
-                    f"Unsupported retrieval method: {method}"
-                )
-
-            reranker = get_reranker()
-
-            results = reranker.rerank(
-                query=query,
-                candidates=candidates,
-                top_k=top_k,
-            )
-
-            return {
-                "query": query,
-                "method": method,
-                "scope": scope,
-                "total": len(results),
-                "results": results,
-            }
-
-        # rerank=False:
-        # 下面保持原有 Dense/BM25/RRF 逻辑不变。
-
-        candidates = select_candidates(
-            self.chunks,
-            scope,
-        )
-
+        candidates = select_candidates(self.chunks, scope)
+        if document_id is not None:
+            candidates = [i for i in candidates if self.document_ids[i] == document_id]
+        index_key = (scope, document_id)
         if not candidates:
             return {
                 "query": query,
@@ -170,12 +129,7 @@ class RetrievalService:
             score_type = "cosine_similarity"
 
         elif method == "bm25":
-            ranked = bm25_search(
-                query,
-                self.chunks,
-                candidates,
-                top_k,
-            )
+            ranked = self._bm25(index_key, candidates).search(query, top_k)
 
             score_type = "bm25"
 
@@ -188,12 +142,7 @@ class RetrievalService:
                 pool_size,
             )
 
-            bm25_results = bm25_search(
-                query,
-                self.chunks,
-                candidates,
-                pool_size,
-            )
+            bm25_results = self._bm25(index_key, candidates).search(query, pool_size)
 
             ranked = rrf_fusion(
                 dense_results,
@@ -211,9 +160,7 @@ class RetrievalService:
             formatted.append({
                 "rank": rank,
                 "chunk_id": chunk["chunk_id"],
-                "document_id": Path(
-                    chunk.get("source", "sample.pdf")
-                ).stem,
+                "document_id": self.document_ids[item["index"]],
                 "source": chunk.get("source", ""),
                 "content": chunk["text"],
                 "pages": chunk.get("pages", []),

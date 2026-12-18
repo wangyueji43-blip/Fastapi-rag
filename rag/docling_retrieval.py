@@ -53,30 +53,36 @@ def dense_search(
         for i in order
     ]
 
-#根据词项匹配和 BM25 相关性得分排序
+class BM25Index:
+    """Keep local BM25 positions aligned with the original chunk rows."""
+
+    def __init__(self, chunks, candidates):
+        self.rows = tuple(candidates)
+        corpus = [tokenize(chunks[i]["embed_text"]) for i in self.rows]
+        self.model = BM25Okapi(corpus) if any(corpus) else None
+
+    def search(self, question, top_k):
+        tokens = tokenize(question)
+        if self.model is None or not tokens:
+            return []
+
+        # A zero or negative IDF can still represent a real match.
+        # Exclude rows with no matching token before ranking or RRF.
+        terms = set(tokens)
+        matches = [
+            i for i, frequencies in enumerate(self.model.doc_freqs)
+            if not terms.isdisjoint(frequencies)
+        ]
+        if not matches:
+            return []
+
+        scores = self.model.get_scores(tokens)
+        matches.sort(key=lambda i: scores[i], reverse=True)
+        return [
+            {"index": self.rows[i], "score": float(scores[i])}
+            for i in matches[:top_k]
+        ]
+
+
 def bm25_search(question, chunks, candidates, top_k):
-    corpus = [
-        tokenize(chunks[i]["embed_text"])
-        for i in candidates
-    ]
-
-    if not any(corpus):
-        return []
-
-    bm25 = BM25Okapi(corpus)
-
-    query_tokens = tokenize(question)
-
-    if not query_tokens:
-        return []
-
-    scores = bm25.get_scores(query_tokens)
-    order = np.argsort(-scores, kind="stable")[:top_k]
-
-    return [
-        {
-            "index": candidates[int(i)],
-            "score": float(scores[i]),
-        }
-        for i in order
-    ]
+    return BM25Index(chunks, candidates).search(question, top_k)

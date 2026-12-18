@@ -42,13 +42,6 @@ def is_template_noise(block, page_height):
             r"^doi:\s*DOI HERE",
             r"^Paper$",
             r"^\d+\s+Author Name et al\.$",
-            """
-            ^：从字符串开头匹配。
-            \d+：一个或多个数字。
-            \s+：一个或多个空白字符。
-            Author Name et al\.：作者占位文字。
-            $：匹配到字符串结尾。            
-            """
         ]
 
         if any(

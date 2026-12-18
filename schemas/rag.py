@@ -1,10 +1,13 @@
 
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class SearchRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    document_id: str | None = Field(default=None, min_length=1)
+
     query: str = Field(
         ...,
         min_length=1,
@@ -56,6 +59,10 @@ from pydantic import BaseModel, Field
 
 
 class AskRequest(BaseModel):
+    translate: bool = False
+    model_config = ConfigDict(str_strip_whitespace=True)
+    document_id: str | None = Field(default=None, min_length=1)
+
     query: str = Field(min_length=1)
 
     method: Literal[
@@ -76,7 +83,10 @@ class AskRequest(BaseModel):
 
 
 class AskResponse(BaseModel):
+    retrieval_query: str | None = None
     query: str
     answer: str
     sources: list[SearchResult]
     model: str | None = None
+    citation_status: Literal["valid", "missing", "invalid", "no_evidence"] = "missing"
+    cited_ranks: list[int] = Field(default_factory=list)

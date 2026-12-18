@@ -1,3 +1,4 @@
+from functools import lru_cache
 
 import os
 
@@ -7,28 +8,34 @@ from openai import OpenAI,AsyncOpenAI
 # 读取项目的 .env 文件
 load_dotenv()
 
-# 初始化 LLM API 客户端
-client = OpenAI(
-    api_key=os.environ["LLM_API_KEY"],
-    base_url=os.environ["LLM_BASE_URL"],
-    timeout=90.0,
-    max_retries=1,
-)
+class ModelUnavailable(RuntimeError):
+    """The server has no configured language model."""
 
-#初始化异步客户端
-async_client = AsyncOpenAI(
-      api_key = os.environ["LLM_API_KEY"],
-      base_url = os.environ["LLM_BASE_URL"],
-      timeout = 90.0,
-      max_retries = 0,
-)
+
+def model_config():
+    key = os.getenv("LLM_API_KEY")
+    url = os.getenv("LLM_BASE_URL")
+    if not key or not url or not os.getenv("LLM_MODEL"):
+        raise ModelUnavailable("请配置 LLM_API_KEY、LLM_BASE_URL 和 LLM_MODEL")
+    return {"api_key": key, "base_url": url}
+
+
+@lru_cache(maxsize=1)
+def get_client():
+    return OpenAI(**model_config(), timeout=90.0, max_retries=1)
+
+
+@lru_cache(maxsize=1)
+def get_async_client():
+    return AsyncOpenAI(**model_config(), timeout=90.0, max_retries=0)
+
 
 def ask_llm(question: str, system_prompt:str = "你是一名专业的AI技术助手,请使用中文回答。") -> str:
     """
     调用大模型，返回生成的文本答案。
     """
     #普通调用，这里的answer是一个完整响应对象
-    response = client.chat.completions.create(
+    response = get_client().chat.completions.create(
         model=os.environ["LLM_MODEL"],
         messages=[
             {
@@ -51,7 +58,7 @@ def ask_llm(question: str, system_prompt:str = "你是一名专业的AI技术助
 def stream_llm(question:str,system_prompt:str = "你是一名专业的AI技术助手，请使用中文回答。"):
     """流式调用大模型，逐步返回生成的文本，"""
 
-    stream = client.chat.completions.create(
+    stream = get_client().chat.completions.create(
             model = os.environ["LLM_MODEL"],
             messages = [
                     {
@@ -87,7 +94,7 @@ async def ask_llm_async(
     system_prompt: str = "你是一名专业的AI技术助手，请使用中文回答。"
 ) -> str:
 
-    response = await async_client.chat.completions.create(
+    response = await get_async_client().chat.completions.create(
         model=os.environ["LLM_MODEL"],
         messages=[
             {
@@ -114,7 +121,7 @@ async def stream_llm_async(question: str, system_prompt: str = "你是一名专�
       异步调用LLM，并逐步产生文本片段
       """
       #1，等待模型简历流式响应
-      stream = await async_client.chat.completions.create(
+      stream = await get_async_client().chat.completions.create(
             model = os.environ["LLM_MODEL"],
             messages = [
                   {
